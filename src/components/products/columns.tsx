@@ -101,9 +101,14 @@ export const columns: ColumnDef<Product>[] = [
         return (
             <div className="flex items-center gap-2">
                 <span className="font-medium">{stock}</span>
-                {status !== 'ok' && (
-                    <Badge variant={status === 'low' ? "destructive" : "outline"} className={status === 'low' ? 'bg-amber-100 text-amber-800' : ''}>
-                        {status === 'low' ? "Low" : "Out"}
+                {status === 'low' && (
+                    <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-200">
+                        Low
+                    </Badge>
+                )}
+                 {status === 'out' && (
+                    <Badge variant="destructive">
+                        Out
                     </Badge>
                 )}
             </div>
@@ -125,9 +130,14 @@ export const columns: ColumnDef<Product>[] = [
       return (
           <div className="flex items-center gap-2">
               <span>{formattedDate}</span>
-              {status !== 'ok' && (
-                    <Badge variant={status === 'expired' ? "destructive" : "outline"} className={status === 'soon' ? 'bg-amber-100 text-amber-800' : ''}>
-                        {status === 'expired' ? "Expired" : "Expires Soon"}
+                {status === 'soon' && (
+                    <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-200">
+                        Expires Soon
+                    </Badge>
+                )}
+                {status === 'expired' && (
+                    <Badge variant="destructive">
+                        Expired
                     </Badge>
                 )}
           </div>
