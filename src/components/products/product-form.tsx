@@ -39,7 +39,7 @@ const productFormSchema = z.object({
   sku: z.string().min(1, "SKU is required."),
   stock: z.coerce.number().int().positive("Stock must be a positive number."),
   threshold: z.coerce.number().int().positive("Threshold must be a positive number."),
-  expiryDate: z.string().refine((val) => !isNaN(Date.parse(val)), "Invalid date."),
+  expiryDate: z.string().refine((val) => !isNaN(Date.parse(val)) && val, "Invalid date."),
   category: z.string().min(1, "Category is required."),
   supplier: z.string().optional(),
   unitPrice: z.coerce.number().positive("Price must be positive."),
@@ -55,9 +55,17 @@ export function ProductForm({
 }) {
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productFormSchema),
-    defaultValues: initialData || {
+    defaultValues: {
+      name: '',
+      sku: '',
       stock: 0,
       threshold: 10,
+      expiryDate: '',
+      category: '',
+      supplier: '',
+      unitPrice: 0,
+      description: '',
+      ...initialData,
     },
   });
 
