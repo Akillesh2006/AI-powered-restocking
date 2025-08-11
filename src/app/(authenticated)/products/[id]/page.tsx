@@ -92,7 +92,7 @@ export default function ProductDetailPage({
                             </div>
                              <div>
                                 <div className="text-sm text-muted-foreground">Unit Price</div>
-                                <div className="font-bold text-2xl">${product.unitPrice.toFixed(2)}</div>
+                                <div className="font-bold text-2xl">₹{product.unitPrice.toFixed(2)}</div>
                             </div>
                             <div>
                                 <div className="text-sm text-muted-foreground">Expiry</div>

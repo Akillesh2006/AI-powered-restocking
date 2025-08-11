@@ -69,7 +69,7 @@ export function ProductForm({
     },
   });
 
-  const [qrValue, setQrValue] = React.useState<string | null>(null);
+  const [qrValue, setQrValue] = React.useState<string | null>(initialData?.id ? JSON.stringify({ productId: initialData.id, expiryDate: initialData.expiryDate }) : null);
 
   function onSubmit(data: ProductFormValues) {
     console.log(data);
@@ -122,7 +122,7 @@ export function ProductForm({
                     <FormItem>
                       <FormLabel>Product Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g. Organic Almond Milk" {...field} />
+                        <Input placeholder="e.g. Amul Butter" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -233,10 +233,10 @@ export function ProductForm({
                                 </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                    <SelectItem value="bakery">Bakery</SelectItem>
+                                    <SelectItem value="dairy">Dairy & Staples</SelectItem>
+                                    <SelectItem value="snacks">Snacks & Biscuits</SelectItem>
                                     <SelectItem value="beverages">Beverages</SelectItem>
-                                    <SelectItem value="dairy">Dairy & Cheese</SelectItem>
-                                    <SelectItem value="meat">Meat</SelectItem>
+                                    <SelectItem value="personal-care">Personal Care</SelectItem>
                                 </SelectContent>
                             </Select>
                             <FormMessage />
@@ -250,7 +250,7 @@ export function ProductForm({
                             <FormItem>
                             <FormLabel>Supplier (optional)</FormLabel>
                             <FormControl>
-                                <Input placeholder="e.g. GreenHarvest Foods" {...field} />
+                                <Input placeholder="e.g. Hindustan Unilever" {...field} />
                             </FormControl>
                             <FormMessage />
                             </FormItem>
@@ -261,7 +261,7 @@ export function ProductForm({
                         name="unitPrice"
                         render={({ field }) => (
                             <FormItem>
-                            <FormLabel>Unit Price</FormLabel>
+                            <FormLabel>Unit Price (INR)</FormLabel>
                             <FormControl>
                                 <Input type="number" step="0.01" placeholder="0.00" {...field} />
                             </FormControl>
