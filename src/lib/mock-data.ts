@@ -1,0 +1,153 @@
+import type { Product, OverviewCard } from '@/lib/types';
+import { Package, Warehouse, AlertTriangle, BarChart, Truck, ShoppingCart } from 'lucide-react';
+
+export const products: Product[] = [
+  {
+    id: 'prod_001',
+    name: 'Organic Almond Milk',
+    sku: 'SKU-94384',
+    stock: 48,
+    threshold: 20,
+    expiryDate: '2024-10-15',
+    category: 'Dairy Alternatives',
+    supplier: 'GreenHarvest Foods',
+    unitPrice: 3.99,
+    imageUrl: 'https://placehold.co/100x100.png',
+  },
+  {
+    id: 'prod_002',
+    name: 'Gluten-Free Bread',
+    sku: 'SKU-19283',
+    stock: 15,
+    threshold: 10,
+    expiryDate: '2024-08-25',
+    category: 'Bakery',
+    supplier: 'Wholesome Bakes',
+    unitPrice: 5.49,
+    imageUrl: 'https://placehold.co/100x100.png',
+  },
+  {
+    id: 'prod_003',
+    name: 'Kombucha Original',
+    sku: 'SKU-54321',
+    stock: 75,
+    threshold: 30,
+    expiryDate: '2025-01-20',
+    category: 'Beverages',
+    supplier: 'Fermenta Drinks',
+    unitPrice: 2.99,
+    imageUrl: 'https://placehold.co/100x100.png',
+  },
+  {
+    id: 'prod_004',
+    name: 'Grass-Fed Beef Steaks',
+    sku: 'SKU-87654',
+    stock: 8,
+    threshold: 10,
+    expiryDate: '2024-08-18',
+    category: 'Meat',
+    supplier: 'PastureRaised Co.',
+    unitPrice: 12.99,
+    imageUrl: 'https://placehold.co/100x100.png',
+  },
+  {
+    id: 'prod_005',
+    name: 'Artisanal Cheddar Cheese',
+    sku: 'SKU-23456',
+    stock: 25,
+    threshold: 15,
+    expiryDate: '2024-09-30',
+    category: 'Dairy & Cheese',
+    supplier: 'The Cheese Guild',
+    unitPrice: 8.75,
+    imageUrl: 'https://placehold.co/100x100.png',
+  },
+  {
+    id: 'prod_006',
+    name: 'Avocado Oil Mayo',
+    sku: 'SKU-78901',
+    stock: 32,
+    threshold: 20,
+    expiryDate: '2025-03-10',
+    category: 'Condiments',
+    supplier: 'Pure Pantry',
+    unitPrice: 6.99,
+    imageUrl: 'https://placehold.co/100x100.png',
+  },
+  {
+    id: 'prod_007',
+    name: 'Fair-Trade Coffee Beans',
+    sku: 'SKU-11223',
+    stock: 9,
+    threshold: 15,
+    expiryDate: '2025-06-01',
+    category: 'Beverages',
+    supplier: 'Morning Roasters',
+    unitPrice: 14.50,
+    imageUrl: 'https://placehold.co/100x100.png',
+  },
+];
+
+export const overviewCards: OverviewCard[] = [
+  {
+    title: 'Total Products',
+    value: '2,350',
+    icon: Warehouse,
+    change: '+12 last month',
+  },
+  {
+    title: 'Low Stock Items',
+    value: '12',
+    icon: AlertTriangle,
+    change: '+3 from yesterday',
+    changeType: 'increase'
+  },
+  {
+    title: 'Predicted Demand',
+    value: '1,200 units',
+    icon: BarChart,
+    change: 'Next 7 days',
+  },
+  {
+    title: 'Restocks Needed',
+    value: '8',
+    icon: Truck,
+    change: 'Based on forecast',
+  },
+];
+
+export const stockLevelData = [
+  { date: "2024-07-01", stock: 2200 },
+  { date: "2024-07-02", stock: 2150 },
+  { date: "2024-07-03", stock: 2250 },
+  { date: "2024-07-04", stock: 2180 },
+  { date: "2024-07-05", stock: 2100 },
+  { date: "2024-07-06", stock: 2000 },
+  { date: "2024-07-07", stock: 1950 },
+  { date: "2024-07-08", stock: 2050 },
+  { date: "2024-07-09", stock: 2100 },
+  { date: "2024-07-10", stock: 2120 },
+  { date: "2024-07-11", stock: 2080 },
+  { date: "2024-07-12", stock: 2130 },
+  { date: "2024-07-13", stock: 2200 },
+  { date: "2024-07-14", stock: 2250 },
+];
+
+export const demandForecastData = [
+  ...stockLevelData.slice(-7).map(d => ({...d, type: 'Historical'})),
+  { date: "2024-07-15", stock: 2280, type: 'Forecast' },
+  { date: "2024-07-16", stock: 2300, type: 'Forecast' },
+  { date: "2024-07-17", stock: 2290, type: 'Forecast' },
+  { date: "2024-07-18", stock: 2350, type: 'Forecast' },
+  { date: "2024-07-19", stock: 2400, type: 'Forecast' },
+  { date: "2024-07-20", stock: 2380, type: 'Forecast' },
+  { date: "2024-07-21", stock: 2420, type: 'Forecast' },
+];
+
+export const auditLogs = [
+    { id: 'log_001', user: 'admin@example.com', action: 'Added new product: Organic Almond Milk', timestamp: '2024-07-20T10:00:00Z' },
+    { id: 'log_002', user: 'manager@example.com', action: 'Updated stock for Gluten-Free Bread, new stock: 15', timestamp: '2024-07-20T09:30:00Z' },
+    { id: 'log_003', user: 'admin@example.com', action: 'Generated restock suggestion for Grass-Fed Beef Steaks', timestamp: '2024-07-20T09:00:00Z' },
+    { id: 'log_004', user: 'system', action: 'Ran weekly demand forecast', timestamp: '2024-07-19T18:00:00Z' },
+    { id: 'log_005', user: 'manager@example.com', action: 'Deleted product: Old Stock Item (SKU-00000)', timestamp: '2024-07-19T15:45:00Z' },
+];
