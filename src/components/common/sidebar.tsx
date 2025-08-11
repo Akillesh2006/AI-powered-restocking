@@ -11,8 +11,6 @@ import {
   LayoutDashboard,
   Package,
   QrCode,
-  Settings,
-  ShieldCheck,
 } from "lucide-react";
 import { Logo } from "@/components/icons";
 import {
@@ -27,8 +25,6 @@ const navItems: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/products", label: "Products", icon: Package },
   { href: "/scan", label: "Scan QR", icon: QrCode },
-  { href: "/settings", label: "Settings", icon: Settings },
-  { href: "/admin", label: "Admin", icon: ShieldCheck },
 ];
 
 export function Sidebar() {
