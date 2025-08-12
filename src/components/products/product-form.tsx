@@ -33,6 +33,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { UploadCloud, Download } from "lucide-react";
 import React from "react";
 import Image from "next/image";
+import { products } from "@/lib/mock-data";
+import { useRouter } from "next/navigation";
+import type { Product } from "@/lib/types";
 
 const productFormSchema = z.object({
   name: z.string().min(2, "Product name must be at least 2 characters."),
@@ -53,6 +56,7 @@ export function ProductForm({
 }: {
   initialData?: Partial<ProductFormValues> & { id?: string };
 }) {
+  const router = useRouter();
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productFormSchema),
     defaultValues: {
@@ -72,12 +76,34 @@ export function ProductForm({
   const [qrValue, setQrValue] = React.useState<string | null>(initialData?.id ? JSON.stringify({ productId: initialData.id, expiryDate: initialData.expiryDate }) : null);
 
   function onSubmit(data: ProductFormValues) {
-    console.log(data);
+    const newId = `prod_${Math.random().toString(36).substr(2, 9)}`;
+    const newProduct: Product = {
+        id: initialData?.id || newId,
+        imageUrl: 'https://placehold.co/100x100.png',
+        ...data,
+        description: data.description || '',
+    };
+    
+    if (initialData?.id) {
+        const productIndex = products.findIndex(p => p.id === initialData.id);
+        if (productIndex !== -1) {
+            products[productIndex] = newProduct;
+        }
+    } else {
+        products.unshift(newProduct);
+    }
+    
     const qrPayload = {
-        productId: initialData?.id || `new-product-${Date.now()}`,
+        productId: newProduct.id,
         expiryDate: data.expiryDate,
     };
     setQrValue(JSON.stringify(qrPayload));
+    
+    // Redirect after a short delay to allow QR code to render if needed
+    setTimeout(() => {
+        router.push('/products');
+        router.refresh();
+    }, 500);
   }
 
   const downloadQR = () => {
@@ -233,10 +259,10 @@ export function ProductForm({
                                 </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                    <SelectItem value="dairy">Dairy & Staples</SelectItem>
-                                    <SelectItem value="snacks">Snacks & Biscuits</SelectItem>
-                                    <SelectItem value="beverages">Beverages</SelectItem>
-                                    <SelectItem value="personal-care">Personal Care</SelectItem>
+                                    <SelectItem value="Dairy & Staples">Dairy & Staples</SelectItem>
+                                    <SelectItem value="Snacks & Biscuits">Snacks & Biscuits</SelectItem>
+                                    <SelectItem value="Beverages">Beverages</SelectItem>
+                                    <SelectItem value="Personal Care">Personal Care</SelectItem>
                                 </SelectContent>
                             </Select>
                             <FormMessage />
@@ -304,7 +330,7 @@ export function ProductForm({
           </div>
         </div>
         <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline">Cancel</Button>
+            <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
             <Button type="submit">{initialData?.id ? 'Save Changes' : 'Create Product & Generate QR'}</Button>
         </div>
       </form>

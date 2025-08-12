@@ -9,6 +9,7 @@ export type Product = {
   supplier: string;
   unitPrice: number;
   imageUrl: string;
+  description?: string;
 };
 
 export type OverviewCard = {
