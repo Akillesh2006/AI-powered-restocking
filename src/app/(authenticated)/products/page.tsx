@@ -10,8 +10,8 @@ export default function ProductsPage() {
   return (
     <>
       <PageHeader
-        title="Products"
-        description="Manage your inventory and product details."
+        title="Expiry Tracker"
+        description="Track and manage products nearing their expiration date."
       >
         <Button asChild>
           <Link href="/products/new">
