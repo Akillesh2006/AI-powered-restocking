@@ -10,6 +10,8 @@ import {
 } from "@/components/ui/card";
 import { PageHeader } from "@/components/common/page-header";
 import { Badge } from "@/components/ui/badge";
+import { PlusCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function AllProductsPage() {
   const getStockStatus = (stock: number, threshold: number): "ok" | "low" | "out" => {
@@ -37,7 +39,14 @@ export default function AllProductsPage() {
       <PageHeader
         title="All Products"
         description="A complete catalog of every product in your inventory."
-      />
+      >
+        <Button asChild>
+          <Link href="/products/new">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Add Product
+          </Link>
+        </Button>
+      </PageHeader>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {products.map((product) => (
           <Card key={product.id}>
@@ -59,7 +68,7 @@ export default function AllProductsPage() {
               </Link>
               <CardDescription className="text-xs">{product.category}</CardDescription>
               <div className="flex justify-between items-center pt-2">
-                <div className="text-lg font-bold">₹{product.unitPrice.toFixed(2)}</div>
+                <div className="text-lg font-bold">Rs.{product.unitPrice.toFixed(2)}</div>
                 <Badge variant={getStockStatusVariant(product.stock, product.threshold)}>
                   {getStockStatusLabel(product.stock, product.threshold)}: {product.stock}
                 </Badge>
