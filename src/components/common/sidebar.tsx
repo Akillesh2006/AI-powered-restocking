@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   Package,
   QrCode,
+  Warehouse,
 } from "lucide-react";
 import { Logo } from "@/components/icons";
 import {
@@ -24,6 +25,7 @@ import type { NavItem } from "@/lib/types";
 const navItems: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/products", label: "Products", icon: Package },
+  { href: "/all-products", label: "All Products", icon: Warehouse },
   { href: "/scan", label: "Scan QR", icon: QrCode },
 ];
 
