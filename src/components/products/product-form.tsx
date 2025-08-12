@@ -59,7 +59,7 @@ export function ProductForm({
   const { addProduct, updateProduct } = useProductStore();
   
   const form = useForm<ProductFormValues>({
-    resolver: zodResolver(productFormFormSchema),
+    resolver: zodResolver(productFormSchema),
     defaultValues: {
       name: '',
       sku: '',
