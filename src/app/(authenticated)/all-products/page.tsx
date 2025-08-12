@@ -1,6 +1,7 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { products } from "@/lib/mock-data";
 import {
   Card,
   CardContent,
@@ -12,8 +13,11 @@ import { PageHeader } from "@/components/common/page-header";
 import { Badge } from "@/components/ui/badge";
 import { PlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useProductStore } from "@/lib/store";
 
 export default function AllProductsPage() {
+  const products = useProductStore((state) => state.products);
+
   const getStockStatus = (stock: number, threshold: number): "ok" | "low" | "out" => {
     if (stock === 0) return "out";
     if (stock <= threshold) return "low";

@@ -1,7 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { products, stockLevelData } from "@/lib/mock-data";
+import { notFound, useParams } from "next/navigation";
+import { useProductStore } from "@/lib/store";
 import {
   Card,
   CardContent,
@@ -16,17 +18,26 @@ import { Separator } from "@/components/ui/separator";
 import { StockLevelsChart } from "@/components/dashboard/stock-levels-chart"; // Reusing chart for demo
 import { PageHeader } from "@/components/common/page-header";
 import { ArrowLeft, Edit, Trash2, Truck } from "lucide-react";
+import { useEffect, useState } from "react";
+import type { Product } from "@/lib/types";
 
-export default function ProductDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
-  const product = products.find((p) => p.id === params.id);
+export default function ProductDetailPage() {
+  const params = useParams();
+  const id = params.id as string;
+  const { getProductById } = useProductStore();
+  const [product, setProduct] = useState<Product | undefined>(undefined);
+
+  useEffect(() => {
+    if (id) {
+      setProduct(getProductById(id));
+    }
+  }, [id, getProductById]);
 
   if (!product) {
-    notFound();
+    // You might want to show a loading state here
+    return <div>Loading...</div>;
   }
+
 
   const getExpiryStatus = (expiryDate: string) => {
     const now = new Date();
@@ -44,7 +55,7 @@ export default function ProductDetailPage({
     <>
       <PageHeader title={product.name} description={`SKU: ${product.sku}`}>
         <Button variant="outline" asChild>
-          <Link href="/products">
+          <Link href="/all-products">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Products
           </Link>

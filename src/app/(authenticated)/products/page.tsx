@@ -1,12 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { PlusCircle, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/common/page-header";
 import { ProductTable } from "@/components/products/product-table";
 import { columns } from "@/components/products/columns";
-import { products } from "@/lib/mock-data";
+import { useProductStore } from "@/lib/store";
 
 export default function ProductsPage() {
+  const products = useProductStore((state) => state.products);
   return (
     <>
       <PageHeader

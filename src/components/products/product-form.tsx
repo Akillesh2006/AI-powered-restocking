@@ -32,10 +32,9 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { UploadCloud, Download } from "lucide-react";
 import React from "react";
-import Image from "next/image";
-import { products } from "@/lib/mock-data";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/types";
+import { useProductStore } from "@/lib/store";
 
 const productFormSchema = z.object({
   name: z.string().min(2, "Product name must be at least 2 characters."),
@@ -57,8 +56,10 @@ export function ProductForm({
   initialData?: Partial<ProductFormValues> & { id?: string };
 }) {
   const router = useRouter();
+  const { addProduct, updateProduct } = useProductStore();
+  
   const form = useForm<ProductFormValues>({
-    resolver: zodResolver(productFormSchema),
+    resolver: zodResolver(productFormFormSchema),
     defaultValues: {
       name: '',
       sku: '',
@@ -79,18 +80,15 @@ export function ProductForm({
     const newId = `prod_${Math.random().toString(36).substr(2, 9)}`;
     const newProduct: Product = {
         id: initialData?.id || newId,
-        imageUrl: 'https://placehold.co/100x100.png',
+        imageUrl: 'https://placehold.co/400x400.png',
         ...data,
         description: data.description || '',
     };
     
     if (initialData?.id) {
-        const productIndex = products.findIndex(p => p.id === initialData.id);
-        if (productIndex !== -1) {
-            products[productIndex] = newProduct;
-        }
+        updateProduct(newProduct);
     } else {
-        products.unshift(newProduct);
+        addProduct(newProduct);
     }
     
     const qrPayload = {
@@ -101,8 +99,7 @@ export function ProductForm({
     
     // Redirect after a short delay to allow QR code to render if needed
     setTimeout(() => {
-        router.push('/products');
-        router.refresh();
+        router.push('/all-products');
     }, 500);
   }
 
