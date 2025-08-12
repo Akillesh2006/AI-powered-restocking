@@ -12,7 +12,7 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'Amul India',
     unitPrice: 52.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_002',
@@ -24,7 +24,7 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Parle Products',
     unitPrice: 10.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_003',
@@ -36,7 +36,7 @@ export const products: Product[] = [
     category: 'Beverages',
     supplier: 'Tata Consumer Products',
     unitPrice: 150.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_004',
@@ -48,7 +48,7 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Nestle India',
     unitPrice: 14.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_005',
@@ -60,7 +60,7 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Britannia Industries',
     unitPrice: 35.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_006',
@@ -72,7 +72,7 @@ export const products: Product[] = [
     category: 'Personal Care',
     supplier: 'Dabur India',
     unitPrice: 99.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_007',
@@ -84,7 +84,7 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'ITC Limited',
     unitPrice: 450.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_008',
@@ -96,7 +96,7 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'Marico',
     unitPrice: 210.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_009',
@@ -108,7 +108,7 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Mondelez India',
     unitPrice: 45.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_010',
@@ -120,7 +120,7 @@ export const products: Product[] = [
     category: 'Personal Care',
     supplier: 'Colgate-Palmolive',
     unitPrice: 110.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_011',
@@ -132,7 +132,7 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'PepsiCo',
     unitPrice: 20.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_012',
@@ -144,7 +144,7 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'Adani Wilmar',
     unitPrice: 78.00,
-    imageUrl: 'https://placehold.co/100x100.png',
+    imageUrl: 'https://placehold.co/400x400.png',
   }
 ];
 
@@ -176,33 +176,55 @@ export const overviewCards: OverviewCard[] = [
   },
 ];
 
+const generateRecentDates = (days: number) => {
+    const dates = [];
+    const today = new Date();
+    for (let i = days - 1; i >= 0; i--) {
+        const date = new Date(today);
+        date.setDate(today.getDate() - i);
+        dates.push(date.toISOString().split('T')[0]);
+    }
+    return dates;
+};
+
+const stockDates = generateRecentDates(14);
 export const stockLevelData = [
-  { date: "2024-07-01", stock: 2200 },
-  { date: "2024-07-02", stock: 2150 },
-  { date: "2024-07-03", stock: 2250 },
-  { date: "2024-07-04", stock: 2180 },
-  { date: "2024-07-05", stock: 2100 },
-  { date: "2024-07-06", stock: 2000 },
-  { date: "2024-07-07", stock: 1950 },
-  { date: "2024-07-08", stock: 2050 },
-  { date: "2024-07-09", stock: 2100 },
-  { date: "2024-07-10", stock: 2120 },
-  { date: "2024-07-11", stock: 2080 },
-  { date: "2024-07-12", stock: 2130 },
-  { date: "2024-07-13", stock: 2200 },
-  { date: "2024-07-14", stock: 2250 },
+  { date: stockDates[0], stock: 2200 },
+  { date: stockDates[1], stock: 2150 },
+  { date: stockDates[2], stock: 2250 },
+  { date: stockDates[3], stock: 2180 },
+  { date: stockDates[4], stock: 2100 },
+  { date: stockDates[5], stock: 2000 },
+  { date: stockDates[6], stock: 1950 },
+  { date: stockDates[7], stock: 2050 },
+  { date: stockDates[8], stock: 2100 },
+  { date: stockDates[9], stock: 2120 },
+  { date: stockDates[10], stock: 2080 },
+  { date: stockDates[11], stock: 2130 },
+  { date: stockDates[12], stock: 2200 },
+  { date: stockDates[13], stock: 2250 },
 ];
+
+const forecastDates = generateRecentDates(7);
+const futureDates = [];
+const today = new Date();
+for (let i = 1; i <= 7; i++) {
+    const date = new Date(today);
+    date.setDate(today.getDate() + i);
+    futureDates.push(date.toISOString().split('T')[0]);
+}
 
 export const demandForecastData = [
   ...stockLevelData.slice(-7).map(d => ({...d, type: 'Historical'})),
-  { date: "2024-07-15", stock: 2280, type: 'Forecast' },
-  { date: "2024-07-16", stock: 2300, type: 'Forecast' },
-  { date: "2024-07-17", stock: 2290, type: 'Forecast' },
-  { date: "2024-07-18", stock: 2350, type: 'Forecast' },
-  { date: "2024-07-19", stock: 2400, type: 'Forecast' },
-  { date: "2024-07-20", stock: 2380, type: 'Forecast' },
-  { date: "2024-07-21", stock: 2420, type: 'Forecast' },
+  { date: futureDates[0], stock: 2280, type: 'Forecast' },
+  { date: futureDates[1], stock: 2300, type: 'Forecast' },
+  { date: futureDates[2], stock: 2290, type: 'Forecast' },
+  { date: futureDates[3], stock: 2350, type: 'Forecast' },
+  { date: futureDates[4], stock: 2400, type: 'Forecast' },
+  { date: futureDates[5], stock: 2380, type: 'Forecast' },
+  { date: futureDates[6], stock: 2420, type: 'Forecast' },
 ];
+
 
 export const auditLogs = [
     { id: 'log_001', user: 'admin@example.com', action: 'Added new product: Organic Almond Milk', timestamp: '2024-07-20T10:00:00Z' },
