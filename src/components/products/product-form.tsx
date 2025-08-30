@@ -3,7 +3,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import QRCode from "react-qr-code";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -30,7 +29,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { UploadCloud, Download } from "lucide-react";
+import { UploadCloud } from "lucide-react";
 import React from "react";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/types";
@@ -74,8 +73,6 @@ export function ProductForm({
     },
   });
 
-  const [qrValue, setQrValue] = React.useState<string | null>(initialData?.id ? JSON.stringify({ productId: initialData.id, expiryDate: initialData.expiryDate }) : null);
-
   function onSubmit(data: ProductFormValues) {
     const newId = `prod_${Math.random().toString(36).substr(2, 9)}`;
     const newProduct: Product = {
@@ -91,39 +88,8 @@ export function ProductForm({
         addProduct(newProduct);
     }
     
-    const qrPayload = {
-        productId: newProduct.id,
-        expiryDate: data.expiryDate,
-    };
-    setQrValue(JSON.stringify(qrPayload));
-    
-    // Redirect after a short delay to allow QR code to render if needed
-    setTimeout(() => {
-        router.push('/all-products');
-    }, 500);
+    router.push('/all-products');
   }
-
-  const downloadQR = () => {
-    const svg = document.getElementById("product-qr-code");
-    if (!svg) return;
-    const svgData = new XMLSerializer().serializeToString(svg);
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
-    if(!ctx) return;
-    const img = new window.Image();
-    img.onload = () => {
-      canvas.width = img.width;
-      canvas.height = img.height;
-      ctx.drawImage(img, 0, 0);
-      const pngFile = canvas.toDataURL("image/png");
-      const downloadLink = document.createElement("a");
-      downloadLink.download = `${form.getValues("sku") || 'product'}-qrcode.png`;
-      downloadLink.href = pngFile;
-      downloadLink.click();
-    };
-    img.src = "data:image/svg+xml;base64," + btoa(svgData);
-  };
-
 
   return (
     <Form {...form}>
@@ -308,27 +274,11 @@ export function ProductForm({
                 </div>
               </CardContent>
             </Card>
-            {qrValue && (
-                 <Card>
-                    <CardHeader>
-                        <CardTitle>QR Code</CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex flex-col items-center gap-4">
-                        <div className="bg-white p-4 rounded-md">
-                            <QRCode value={qrValue} size={128} id="product-qr-code" />
-                        </div>
-                        <Button type="button" variant="outline" size="sm" onClick={downloadQR}>
-                            <Download className="mr-2 h-4 w-4" />
-                            Download QR
-                        </Button>
-                    </CardContent>
-                </Card>
-            )}
           </div>
         </div>
         <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
-            <Button type="submit">{initialData?.id ? 'Save Changes' : 'Create Product & Generate QR'}</Button>
+            <Button type="submit">{initialData?.id ? 'Save Changes' : 'Create Product'}</Button>
         </div>
       </form>
     </Form>

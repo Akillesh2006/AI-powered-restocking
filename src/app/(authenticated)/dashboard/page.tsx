@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PlusCircle, QrCode, Upload } from "lucide-react";
+import { PlusCircle, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/common/page-header";
@@ -18,12 +18,6 @@ export default function DashboardPage() {
           <Link href="/products/new">
             <PlusCircle className="mr-2 h-4 w-4" />
             Add Product
-          </Link>
-        </Button>
-        <Button asChild variant="outline" size="sm">
-          <Link href="/scan">
-            <QrCode className="mr-2 h-4 w-4" />
-            Scan Item
           </Link>
         </Button>
         <Button variant="outline" size="sm">
