@@ -14,7 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { StockLevelsChart } from "@/components/dashboard/stock-levels-chart"; // Reusing chart for demo
+import { StockLevelsChart } from "@/components/dashboard/stock-levels-chart";
 import { PageHeader } from "@/components/common/page-header";
 import { ArrowLeft, Edit, Trash2, Truck } from "lucide-react";
 import { useEffect, useState } from "react";
