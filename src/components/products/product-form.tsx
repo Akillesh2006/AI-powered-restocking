@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
@@ -29,11 +29,17 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { UploadCloud } from "lucide-react";
+import { PlusCircle, Trash2 } from "lucide-react";
 import React from "react";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/types";
 import { useProductStore } from "@/lib/store";
+
+const salesDataSchema = z.object({
+    month: z.string().min(3, "Month is required."),
+    sales: z.coerce.number().int().nonnegative("Sales must be a non-negative number."),
+    stock: z.coerce.number().int().nonnegative("Stock must be a non-negative number."),
+});
 
 const productFormSchema = z.object({
   name: z.string().min(2, "Product name must be at least 2 characters."),
@@ -45,6 +51,7 @@ const productFormSchema = z.object({
   supplier: z.string().optional(),
   unitPrice: z.coerce.number().positive("Price must be positive."),
   description: z.string().optional(),
+  salesData: z.array(salesDataSchema).optional(),
 });
 
 type ProductFormValues = z.infer<typeof productFormSchema>;
@@ -69,8 +76,14 @@ export function ProductForm({
       supplier: '',
       unitPrice: 0,
       description: '',
+      salesData: initialData?.salesData || [],
       ...initialData,
     },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "salesData",
   });
 
   function onSubmit(data: ProductFormValues) {
@@ -200,6 +213,71 @@ export function ProductForm({
                     />
                  </div>
               </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle>Sales Data</CardTitle>
+                    <CardDescription>
+                        Enter historical sales and stock data for this product.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {fields.map((field, index) => (
+                        <div key={field.id} className="flex items-end gap-4 p-2 border rounded-lg">
+                            <FormField
+                                control={form.control}
+                                name={`salesData.${index}.month`}
+                                render={({ field }) => (
+                                    <FormItem className="flex-1">
+                                    <FormLabel>Month</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder="e.g. Jan" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name={`salesData.${index}.sales`}
+                                render={({ field }) => (
+                                    <FormItem className="flex-1">
+                                    <FormLabel>Sales</FormLabel>
+                                    <FormControl>
+                                        <Input type="number" placeholder="0" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                             <FormField
+                                control={form.control}
+                                name={`salesData.${index}.stock`}
+                                render={({ field }) => (
+                                    <FormItem className="flex-1">
+                                    <FormLabel>Stock</FormLabel>
+                                    <FormControl>
+                                        <Input type="number" placeholder="0" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)}>
+                                <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                        </div>
+                    ))}
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => append({ month: '', sales: 0, stock: 0 })}
+                    >
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Add Month
+                    </Button>
+                </CardContent>
             </Card>
           </div>
           <div className="space-y-8">

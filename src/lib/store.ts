@@ -9,23 +9,10 @@ interface ProductState {
   getProductById: (id: string) => Product | undefined;
 }
 
-const generateSalesData = (baseSales: number, baseStock: number) => {
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
-    return months.map(month => ({
-        month,
-        sales: Math.floor(baseSales + (Math.random() - 0.5) * baseSales * 0.5),
-        stock: Math.floor(baseStock + (Math.random() - 0.5) * baseStock * 0.3)
-    }));
-};
-
 export const useProductStore = create<ProductState>((set, get) => ({
   products: initialProducts,
   addProduct: (product) => {
-    const newProduct = {
-      ...product,
-      salesData: generateSalesData(50, product.stock),
-    }
-    set((state) => ({ products: [newProduct, ...state.products] }))
+    set((state) => ({ products: [product, ...state.products] }))
   },
   updateProduct: (product) =>
     set((state) => ({
