@@ -43,12 +43,13 @@ export default function ProductDetailPage() {
     const expiry = new Date(expiryDate);
     const daysUntilExpiry = Math.ceil((expiry.getTime() - now.getTime()) / (1000 * 3600 * 24));
 
-    if (daysUntilExpiry < 0) return { status: "Expired", days: daysUntilExpiry, variant: "destructive" as const };
-    if (daysUntilExpiry <= 30) return { status: "Expires Soon", days: daysUntilExpiry, variant: "default" as const, className: 'bg-amber-100 text-amber-800' };
-    return { status: "OK", days: daysUntilExpiry, variant: "secondary" as const };
+    if (daysUntilExpiry < 0) return { status: "Expired", days: daysUntilExpiry, variant: "destructive" as const, isDiscounted: false };
+    if (daysUntilExpiry <= 30) return { status: "Expires Soon", days: daysUntilExpiry, variant: "default" as const, className: 'bg-amber-100 text-amber-800', isDiscounted: true };
+    return { status: "OK", days: daysUntilExpiry, variant: "secondary" as const, isDiscounted: false };
   };
 
   const expiryInfo = getExpiryStatus(product.expiryDate);
+  const discountedPrice = expiryInfo.isDiscounted ? product.unitPrice * 0.8 : null;
 
   return (
     <>
@@ -92,7 +93,16 @@ export default function ProductDetailPage() {
                             </div>
                              <div>
                                 <div className="text-sm text-muted-foreground">Unit Price</div>
-                                <div className="font-bold text-2xl">Rs.{product.unitPrice.toFixed(2)}</div>
+                                <div className="font-bold text-2xl">
+                                   {discountedPrice ? (
+                                    <div className="flex items-baseline gap-2">
+                                      <span className="text-red-500">Rs.{discountedPrice.toFixed(2)}</span>
+                                      <span className="text-base text-muted-foreground line-through">Rs.{product.unitPrice.toFixed(2)}</span>
+                                    </div>
+                                  ) : (
+                                    <span>Rs.{product.unitPrice.toFixed(2)}</span>
+                                  )}
+                                </div>
                             </div>
                             <div>
                                 <div className="text-sm text-muted-foreground">Expiry</div>

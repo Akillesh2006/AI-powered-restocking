@@ -37,6 +37,17 @@ export default function AllProductsPage() {
     return "In Stock";
   }
 
+  const getDiscountedPrice = (expiryDate: string, unitPrice: number) => {
+    const now = new Date();
+    const expiry = new Date(expiryDate);
+    const daysUntilExpiry = Math.ceil((expiry.getTime() - now.getTime()) / (1000 * 3600 * 24));
+
+    if (daysUntilExpiry > 0 && daysUntilExpiry <= 30) {
+      return unitPrice * 0.8; // 20% discount
+    }
+    return null;
+  }
+
 
   return (
     <>
@@ -52,22 +63,34 @@ export default function AllProductsPage() {
         </Button>
       </PageHeader>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {products.map((product) => (
-          <Card key={product.id}>
-            <CardContent className="p-4 space-y-2">
-              <Link href={`/products/${product.id}`} className="hover:underline">
-                <CardTitle className="text-base font-semibold leading-tight">{product.name}</CardTitle>
-              </Link>
-              <CardDescription className="text-xs">{product.category}</CardDescription>
-              <div className="flex justify-between items-center pt-2">
-                <div className="text-lg font-bold">Rs.{product.unitPrice.toFixed(2)}</div>
-                <Badge variant={getStockStatusVariant(product.stock, product.threshold)}>
-                  {getStockStatusLabel(product.stock, product.threshold)}: {product.stock}
-                </Badge>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+        {products.map((product) => {
+          const discountedPrice = getDiscountedPrice(product.expiryDate, product.unitPrice);
+          return (
+            <Card key={product.id}>
+              <CardContent className="p-4 space-y-2">
+                <Link href={`/products/${product.id}`} className="hover:underline">
+                  <CardTitle className="text-base font-semibold leading-tight">{product.name}</CardTitle>
+                </Link>
+                <CardDescription className="text-xs">{product.category}</CardDescription>
+                <div className="flex justify-between items-center pt-2">
+                  <div className="text-lg font-bold">
+                     {discountedPrice ? (
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-red-500">Rs.{discountedPrice.toFixed(2)}</span>
+                          <span className="text-sm text-muted-foreground line-through">Rs.{product.unitPrice.toFixed(2)}</span>
+                        </div>
+                      ) : (
+                        <span>Rs.{product.unitPrice.toFixed(2)}</span>
+                      )}
+                  </div>
+                  <Badge variant={getStockStatusVariant(product.stock, product.threshold)}>
+                    {getStockStatusLabel(product.stock, product.threshold)}: {product.stock}
+                  </Badge>
+                </div>
+              </CardContent>
+            </Card>
+          )
+        })}
       </div>
     </>
   );
