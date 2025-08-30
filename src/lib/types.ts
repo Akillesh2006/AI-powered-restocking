@@ -8,7 +8,6 @@ export type Product = {
   category: string;
   supplier: string;
   unitPrice: number;
-  imageUrl: string;
   description?: string;
 };
 

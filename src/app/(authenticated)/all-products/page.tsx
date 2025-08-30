@@ -54,18 +54,6 @@ export default function AllProductsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {products.map((product) => (
           <Card key={product.id}>
-            <CardHeader className="p-0">
-               <Link href={`/products/${product.id}`}>
-                <Image
-                  src={product.imageUrl}
-                  alt={product.name}
-                  width={400}
-                  height={400}
-                  className="rounded-t-lg object-cover w-full aspect-video"
-                  data-ai-hint="product image"
-                />
-              </Link>
-            </CardHeader>
             <CardContent className="p-4 space-y-2">
               <Link href={`/products/${product.id}`} className="hover:underline">
                 <CardTitle className="text-base font-semibold leading-tight">{product.name}</CardTitle>

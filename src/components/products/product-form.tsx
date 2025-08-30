@@ -77,7 +77,6 @@ export function ProductForm({
     const newId = `prod_${Math.random().toString(36).substr(2, 9)}`;
     const newProduct: Product = {
         id: initialData?.id || newId,
-        imageUrl: 'https://placehold.co/400x400.png',
         ...data,
         description: data.description || '',
     };
@@ -259,20 +258,6 @@ export function ProductForm({
                         )}
                     />
                 </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>Product Image</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="w-full border-2 border-dashed border-muted rounded-lg p-8 flex flex-col items-center justify-center text-center">
-                    <UploadCloud className="w-12 h-12 text-muted-foreground" />
-                    <p className="mt-4 text-sm text-muted-foreground">Drag and drop your image here, or click to browse.</p>
-                    <Button variant="outline" size="sm" className="mt-4">
-                        Upload Image
-                    </Button>
-                </div>
-              </CardContent>
             </Card>
           </div>
         </div>

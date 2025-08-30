@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { notFound, useParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useProductStore } from "@/lib/store";
 import {
   Card,
@@ -72,16 +71,6 @@ export default function ProductDetailPage() {
                 </CardHeader>
                 <CardContent className="grid md:grid-cols-2 gap-6">
                      <div className="space-y-4">
-                        <Image
-                            src={product.imageUrl}
-                            alt={product.name}
-                            width={500}
-                            height={500}
-                            className="rounded-lg object-cover w-full aspect-square"
-                            data-ai-hint="product image"
-                        />
-                    </div>
-                    <div className="space-y-4">
                         <div className="font-semibold text-lg">
                             {product.name}
                         </div>

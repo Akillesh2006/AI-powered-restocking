@@ -1,7 +1,6 @@
 "use client";
 
 import type { ColumnDef } from "@tanstack/react-table";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpDown, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -63,14 +62,6 @@ export const columns: ColumnDef<Product>[] = [
       const product = row.original;
       return (
         <div className="flex items-center gap-4">
-          <Image
-            src={product.imageUrl}
-            alt={product.name}
-            width={40}
-            height={40}
-            className="rounded-md"
-            data-ai-hint="product image"
-          />
           <div>
             <Link href={`/products/${product.id}`} className="font-medium hover:underline">
               {product.name}

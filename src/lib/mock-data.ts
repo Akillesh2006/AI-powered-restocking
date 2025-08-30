@@ -12,7 +12,6 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'Amul India',
     unitPrice: 52.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_002',
@@ -24,7 +23,6 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Parle Products',
     unitPrice: 10.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_003',
@@ -36,7 +34,6 @@ export const products: Product[] = [
     category: 'Beverages',
     supplier: 'Tata Consumer Products',
     unitPrice: 150.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_004',
@@ -48,7 +45,6 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Nestle India',
     unitPrice: 14.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_005',
@@ -60,7 +56,6 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Britannia Industries',
     unitPrice: 35.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_006',
@@ -72,7 +67,6 @@ export const products: Product[] = [
     category: 'Personal Care',
     supplier: 'Dabur India',
     unitPrice: 99.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_007',
@@ -84,7 +78,6 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'ITC Limited',
     unitPrice: 450.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_008',
@@ -96,7 +89,6 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'Marico',
     unitPrice: 210.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_009',
@@ -108,7 +100,6 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Mondelez India',
     unitPrice: 45.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_010',
@@ -120,7 +111,6 @@ export const products: Product[] = [
     category: 'Personal Care',
     supplier: 'Colgate-Palmolive',
     unitPrice: 110.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_011',
@@ -132,7 +122,6 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'PepsiCo',
     unitPrice: 20.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   },
   {
     id: 'prod_012',
@@ -144,7 +133,6 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'Adani Wilmar',
     unitPrice: 78.00,
-    imageUrl: 'https://placehold.co/400x400.png',
   }
 ];
 
