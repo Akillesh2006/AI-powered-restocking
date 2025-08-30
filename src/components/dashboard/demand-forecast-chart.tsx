@@ -66,6 +66,16 @@ export function DemandForecastChart() {
       <CardContent className="flex-1">
         <ChartContainer config={chartConfig} className="h-[250px] w-full">
             <ComposedChart data={demandForecastData} margin={{ top: 5, right: 20, left: -10, bottom: 0 }}>
+                <defs>
+                    <linearGradient id="fillForecast" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="var(--color-Forecast)" stopOpacity={0.8} />
+                        <stop offset="95%" stopColor="var(--color-Forecast)" stopOpacity={0.1} />
+                    </linearGradient>
+                    <linearGradient id="fillHistorical" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="var(--color-Historical)" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="var(--color-Historical)" stopOpacity={0.0} />
+                    </linearGradient>
+                </defs>
                 <CartesianGrid vertical={false} />
                 <XAxis
                   dataKey="date"
@@ -82,16 +92,6 @@ export function DemandForecastChart() {
                 />
                 <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
                 <ChartLegend content={<ChartLegendContent />} />
-                 <defs>
-                    <linearGradient id="fillForecast" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="var(--color-Forecast)" stopOpacity={0.8} />
-                        <stop offset="95%" stopColor="var(--color-Forecast)" stopOpacity={0.1} />
-                    </linearGradient>
-                    <linearGradient id="fillHistorical" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="var(--color-Historical)" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="var(--color-Historical)" stopOpacity={0.0} />
-                    </linearGradient>
-                </defs>
                 <Area dataKey="stock" yAxisId={0} type="natural" fill="url(#fillHistorical)" stroke="var(--color-Historical)" stackId="a" name="Historical" />
                 <Area dataKey="stock" yAxisId={0} type="natural" fill="url(#fillForecast)" stroke="var(--color-Forecast)" stackId="b" name="Forecast" />
             </ComposedChart>
