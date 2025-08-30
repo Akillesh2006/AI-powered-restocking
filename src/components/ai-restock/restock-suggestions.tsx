@@ -19,7 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { AlertCircle, Bot, Send, Truck } from "lucide-react";
+import { AlertCircle, Bot, Check, Send, Truck } from "lucide-react";
 import {
   generateRestockSuggestions,
   type GenerateRestockSuggestionsOutput,
@@ -27,11 +27,16 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
 
+type SuggestionWithStatus = GenerateRestockSuggestionsOutput[0] & {
+  status: 'pending' | 'ordered';
+};
+
+
 export function RestockSuggestions() {
   const { products } = useProductStore();
   const { toast } = useToast();
   const [suggestions, setSuggestions] =
-    useState<GenerateRestockSuggestionsOutput>([]);
+    useState<SuggestionWithStatus[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   const lowStockProducts = products.filter(
@@ -54,7 +59,7 @@ export function RestockSuggestions() {
           expiryDate: p.expiryDate,
         })),
       });
-      setSuggestions(result);
+      setSuggestions(result.map(s => ({ ...s, status: 'pending' })));
     } catch (error) {
       console.error("Failed to get suggestions:", error);
       toast({
@@ -67,14 +72,15 @@ export function RestockSuggestions() {
     }
   };
 
-  const handlePlaceOrder = (suggestion: {
-    productId: string;
-    suggestedRestockQuantity: number;
-  }) => {
-    const product = products.find((p) => p.id === suggestion.productId);
+  const handlePlaceOrder = (productId: string) => {
+    const product = products.find((p) => p.id === productId);
+    const suggestion = suggestions.find(s => s.productId === productId);
+    
+    setSuggestions(prev => prev.map(s => s.productId === productId ? { ...s, status: 'ordered' } : s));
+
     toast({
       title: "Order Placed!",
-      description: `An order for ${suggestion.suggestedRestockQuantity} units of ${product?.name} has been sent to the supplier.`,
+      description: `An order for ${suggestion?.suggestedRestockQuantity} units of ${product?.name} has been sent to the supplier.`,
     });
   };
 
@@ -143,6 +149,7 @@ export function RestockSuggestions() {
                       const product = products.find(
                         (p) => p.id === suggestion.productId
                       );
+                      const isOrdered = suggestion.status === 'ordered';
                       return (
                         <TableRow key={suggestion.productId}>
                           <TableCell className="font-medium">
@@ -163,13 +170,21 @@ export function RestockSuggestions() {
                             </div>
                           </TableCell>
                           <TableCell className="text-right">
-                            <Button
-                              size="sm"
-                              onClick={() => handlePlaceOrder(suggestion)}
-                            >
-                              <Send className="mr-2 h-4 w-4" />
-                              Place Order
-                            </Button>
+                            {isOrdered ? (
+                               <Badge variant="secondary" className="bg-green-100 text-green-800">
+                                <Check className="mr-2 h-4 w-4" />
+                                Ordered
+                               </Badge>
+                            ) : (
+                                <Button
+                                size="sm"
+                                onClick={() => handlePlaceOrder(suggestion.productId)}
+                                disabled={isOrdered}
+                                >
+                                <Send className="mr-2 h-4 w-4" />
+                                Place Order
+                                </Button>
+                            )}
                           </TableCell>
                         </TableRow>
                       );
