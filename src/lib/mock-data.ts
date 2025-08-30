@@ -99,7 +99,7 @@ export const products: Product[] = [
     id: 'prod_008',
     name: 'Saffola Gold Oil',
     sku: 'SKU-48291',
-    stock: 40,
+    stock: 20,
     threshold: 20,
     expiryDate: '2025-11-01',
     category: 'Dairy & Staples',
