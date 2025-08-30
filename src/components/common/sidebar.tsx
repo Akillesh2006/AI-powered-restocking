@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
+  Bot,
   ChevronLeft,
   ChevronRight,
   LayoutDashboard,
@@ -25,6 +26,7 @@ const navItems: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/products", label: "Expiry Tracker", icon: Package },
   { href: "/all-products", label: "All Products", icon: Warehouse },
+  { href: "/ai-restock", label: "AI Restock", icon: Bot },
 ];
 
 export function Sidebar() {
