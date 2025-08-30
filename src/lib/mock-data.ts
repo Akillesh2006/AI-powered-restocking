@@ -1,6 +1,15 @@
 import type { Product, OverviewCard } from '@/lib/types';
 import { Package, Warehouse, AlertTriangle, BarChart, Truck, ShoppingCart } from 'lucide-react';
 
+const generateSalesData = (baseSales: number, baseStock: number) => {
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+    return months.map(month => ({
+        month,
+        sales: Math.floor(baseSales + (Math.random() - 0.5) * baseSales * 0.5),
+        stock: Math.floor(baseStock + (Math.random() - 0.5) * baseStock * 0.3)
+    }));
+};
+
 export const products: Product[] = [
   {
     id: 'prod_001',
@@ -12,6 +21,7 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'Amul India',
     unitPrice: 52.00,
+    salesData: generateSalesData(150, 50),
   },
   {
     id: 'prod_002',
@@ -23,6 +33,7 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Parle Products',
     unitPrice: 10.00,
+    salesData: generateSalesData(500, 100),
   },
   {
     id: 'prod_003',
@@ -34,6 +45,7 @@ export const products: Product[] = [
     category: 'Beverages',
     supplier: 'Tata Consumer Products',
     unitPrice: 150.00,
+    salesData: generateSalesData(120, 80),
   },
   {
     id: 'prod_004',
@@ -45,6 +57,7 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Nestle India',
     unitPrice: 14.00,
+    salesData: generateSalesData(400, 50),
   },
   {
     id: 'prod_005',
@@ -56,6 +69,7 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Britannia Industries',
     unitPrice: 35.00,
+    salesData: generateSalesData(300, 60),
   },
   {
     id: 'prod_006',
@@ -67,6 +81,7 @@ export const products: Product[] = [
     category: 'Personal Care',
     supplier: 'Dabur India',
     unitPrice: 99.00,
+    salesData: generateSalesData(80, 40),
   },
   {
     id: 'prod_007',
@@ -78,6 +93,7 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'ITC Limited',
     unitPrice: 450.00,
+    salesData: generateSalesData(50, 20),
   },
   {
     id: 'prod_008',
@@ -89,6 +105,7 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'Marico',
     unitPrice: 210.00,
+    salesData: generateSalesData(70, 30),
   },
   {
     id: 'prod_009',
@@ -100,6 +117,7 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'Mondelez India',
     unitPrice: 45.00,
+    salesData: generateSalesData(600, 150),
   },
   {
     id: 'prod_010',
@@ -111,6 +129,7 @@ export const products: Product[] = [
     category: 'Personal Care',
     supplier: 'Colgate-Palmolive',
     unitPrice: 110.00,
+    salesData: generateSalesData(90, 60),
   },
   {
     id: 'prod_011',
@@ -122,6 +141,7 @@ export const products: Product[] = [
     category: 'Snacks & Biscuits',
     supplier: 'PepsiCo',
     unitPrice: 20.00,
+    salesData: generateSalesData(700, 100),
   },
   {
     id: 'prod_012',
@@ -133,6 +153,7 @@ export const products: Product[] = [
     category: 'Dairy & Staples',
     supplier: 'Adani Wilmar',
     unitPrice: 78.00,
+    salesData: generateSalesData(60, 25),
   }
 ];
 

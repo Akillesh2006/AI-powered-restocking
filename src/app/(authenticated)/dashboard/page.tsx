@@ -4,6 +4,7 @@ import { PlusCircle, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/common/page-header";
 import { OverviewCards } from "@/components/dashboard/overview-cards";
+import { ProductCharts } from "@/components/dashboard/product-charts";
 
 export default function DashboardPage() {
   return (
@@ -26,6 +27,7 @@ export default function DashboardPage() {
 
       <div className="space-y-6">
         <OverviewCards />
+        <ProductCharts />
       </div>
     </>
   );
