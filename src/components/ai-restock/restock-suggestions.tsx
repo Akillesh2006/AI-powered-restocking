@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useProductStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,111 +38,93 @@ export function RestockSuggestions() {
   const { toast } = useToast();
   const [suggestions, setSuggestions] =
     useState<SuggestionWithStatus[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   const lowStockProducts = products.filter(
     (p) => p.stock <= p.threshold && p.stock > 0
   );
 
-  const handleGetSuggestions = async () => {
-    setIsLoading(true);
-    setSuggestions([]);
-    try {
-      const result = await generateRestockSuggestions({
-        products: lowStockProducts.map((p) => ({
-          productId: p.id,
-          currentStock: p.stock,
-          restockThreshold: p.threshold,
-          predictedDemand: Math.floor(
-            (p.salesData?.reduce((acc, s) => acc + s.sales, 0) || 0) /
-              (p.salesData?.length || 1)
-          ),
-          expiryDate: p.expiryDate,
-        })),
-      });
-      setSuggestions(result.map(s => ({ ...s, status: 'pending' })));
-    } catch (error) {
-      console.error("Failed to get suggestions:", error);
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Could not load AI suggestions at this time.",
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  useEffect(() => {
+    const handleAutomaticRestock = async () => {
+      if (lowStockProducts.length === 0) {
+        setIsLoading(false);
+        return;
+      }
 
-  const handlePlaceOrder = (productId: string) => {
-    const product = products.find((p) => p.id === productId);
-    const suggestion = suggestions.find(s => s.productId === productId);
+      setIsLoading(true);
+      setSuggestions([]);
+      try {
+        const result = await generateRestockSuggestions({
+          products: lowStockProducts.map((p) => ({
+            productId: p.id,
+            currentStock: p.stock,
+            restockThreshold: p.threshold,
+            predictedDemand: Math.floor(
+              (p.salesData?.reduce((acc, s) => acc + s.sales, 0) || 0) /
+                (p.salesData?.length || 1)
+            ),
+            expiryDate: p.expiryDate,
+          })),
+        });
+
+        // Set initial suggestions as pending
+        setSuggestions(result.map(s => ({ ...s, status: 'pending' })));
+
+        // Automatically "place orders" and show toast for each
+        result.forEach(suggestion => {
+          const product = products.find((p) => p.id === suggestion.productId);
+          toast({
+            title: "Order Placed!",
+            description: `An order for ${suggestion?.suggestedRestockQuantity} units of ${product?.name} has been sent to the supplier.`,
+          });
+        });
+        
+        // Update status to ordered
+        setSuggestions(result.map(s => ({ ...s, status: 'ordered' })));
+
+      } catch (error) {
+        console.error("Failed to get suggestions:", error);
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: "Could not process automatic restocking at this time.",
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    };
     
-    setSuggestions(prev => prev.map(s => s.productId === productId ? { ...s, status: 'ordered' } : s));
+    handleAutomaticRestock();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-    toast({
-      title: "Order Placed!",
-      description: `An order for ${suggestion?.suggestedRestockQuantity} units of ${product?.name} has been sent to the supplier.`,
-    });
-  };
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Low Stock Items</CardTitle>
+        <CardTitle>Automatic Restock Orders</CardTitle>
         <CardDescription>
-          These products are below their restock threshold. Generate AI
-          suggestions to determine the optimal order quantity.
+            The system has automatically identified low-stock items, generated AI-powered restock suggestions, and placed orders with suppliers.
         </CardDescription>
       </CardHeader>
       <CardContent>
-        {lowStockProducts.length > 0 ? (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Product</TableHead>
-                <TableHead>Current Stock</TableHead>
-                <TableHead>Threshold</TableHead>
-                <TableHead>Supplier</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {lowStockProducts.map((product) => (
-                <TableRow key={product.id}>
-                  <TableCell className="font-medium">{product.name}</TableCell>
-                  <TableCell>
-                    <Badge variant="destructive">{product.stock}</Badge>
-                  </TableCell>
-                  <TableCell>{product.threshold}</TableCell>
-                  <TableCell>{product.supplier}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        ) : (
-          <div className="text-center py-12 text-muted-foreground">
-            <p>No products are currently low on stock.</p>
-          </div>
-        )}
-      </CardContent>
-      {lowStockProducts.length > 0 && (
-        <CardFooter className="flex-col items-start gap-4">
-          <Button onClick={handleGetSuggestions} disabled={isLoading}>
-            <Bot className="mr-2 h-4 w-4" />
-            {isLoading ? "Generating Suggestions..." : "Get AI Suggestions"}
-          </Button>
-
-          {suggestions.length > 0 && (
-            <div className="w-full space-y-4">
+        {isLoading ? (
+             <div className="text-center py-12 text-muted-foreground">
+                <Bot className="mx-auto h-12 w-12 animate-spin" />
+                <p className="mt-4">Analyzing inventory and placing orders...</p>
+            </div>
+        ) : suggestions.length > 0 ? (
+          <div className="w-full space-y-4">
               <h3 className="text-lg font-semibold">
-                AI Restock Recommendations
+                Placed Orders
               </h3>
               <div className="rounded-md border">
                 <Table>
                   <TableHeader>
                     <TableRow>
                       <TableHead>Product</TableHead>
-                      <TableHead>Suggestion</TableHead>
-                      <TableHead className="text-right">Action</TableHead>
+                      <TableHead>Details</TableHead>
+                      <TableHead className="text-right">Status</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -158,7 +141,7 @@ export function RestockSuggestions() {
                           <TableCell>
                             <div className="flex flex-col">
                                <span className="font-semibold">
-                                Order{" "}
+                                Ordered{" "}
                                 <span className="text-primary">
                                   {suggestion.suggestedRestockQuantity}
                                 </span>{" "}
@@ -176,14 +159,9 @@ export function RestockSuggestions() {
                                 Ordered
                                </Badge>
                             ) : (
-                                <Button
-                                size="sm"
-                                onClick={() => handlePlaceOrder(suggestion.productId)}
-                                disabled={isOrdered}
-                                >
-                                <Send className="mr-2 h-4 w-4" />
-                                Place Order
-                                </Button>
+                               <Badge variant="outline">
+                                Pending
+                               </Badge>
                             )}
                           </TableCell>
                         </TableRow>
@@ -193,9 +171,13 @@ export function RestockSuggestions() {
                 </Table>
               </div>
             </div>
-          )}
-        </CardFooter>
-      )}
+        ) : (
+          <div className="text-center py-12 text-muted-foreground">
+            <Check className="mx-auto h-12 w-12 text-green-500" />
+            <p className="mt-4">All products are adequately stocked. No orders needed at this time.</p>
+          </div>
+        )}
+      </CardContent>
     </Card>
   );
 }
