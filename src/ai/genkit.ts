@@ -2,11 +2,11 @@
 
 import {genkit} from 'genkit';
 import {googleAI} from '@genkit-ai/googleai';
-import {nextPlugin} from '@genkit-ai/next';
+import {genkitNext} from '@genkit-ai/next';
 
 export const ai = genkit({
   plugins: [
-    nextPlugin(),
+    genkitNext(),
     googleAI({
       apiVersion: 'v1beta',
     }),
