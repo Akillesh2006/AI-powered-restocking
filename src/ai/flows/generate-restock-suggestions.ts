@@ -1,3 +1,4 @@
+
 // src/ai/flows/generate-restock-suggestions.ts
 'use server';
 
@@ -45,14 +46,28 @@ const prompt = ai.definePrompt({
   name: 'generateRestockSuggestionsPrompt',
   input: {schema: GenerateRestockSuggestionsInputSchema},
   output: {schema: GenerateRestockSuggestionsOutputSchema},
-  prompt: `You are an expert botanist specializing diagnosing plant illnesses.
+  prompt: `You are an expert inventory management AI. Your task is to analyze a list of products and suggest restock quantities.
 
-You will use this information to diagnose the plant, and any issues it has. You will make a determination as to whether the plant is healthy or not, and what is wrong with it, and set the isHealthy output field appropriately.
+For each product in the input array, you must:
+1.  Analyze its past sales data to understand trends and demand.
+2.  Compare the current stock level to the restock threshold.
+3.  If the current stock is below or near the threshold, calculate a suggested restock quantity. This quantity should aim to cover at least one month of average sales, plus a safety buffer, but avoid overstocking.
+4.  Provide a clear reason for your suggestion, referencing the sales data.
+5.  If a product's stock is sufficient, suggest a restock quantity of 0 and state that no restock is needed at this time.
+6.  You must return a suggestion for every product provided in the input.
 
-Use the following as the primary source of information about the plant.
-
-Description: {{{description}}}
-Photo: {{media url=photoDataUri}}`,
+Here is the list of products:
+{{#each products}}
+- Product ID: {{productId}}
+  - Name: {{productName}}
+  - Current Stock: {{currentStock}}
+  - Restock Threshold: {{restockThreshold}}
+  - Sales Data:
+    {{#each salesData}}
+    - Month: {{month}}, Sales: {{sales}}
+    {{/each}}
+{{/each}}
+`,
 });
 
 const generateRestockSuggestionsFlow = ai.defineFlow(
