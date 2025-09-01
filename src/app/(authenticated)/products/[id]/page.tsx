@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import Link from "next/link";
@@ -161,7 +162,7 @@ export default function ProductDetailPage() {
                   </div>
                   <div>
                     <div className="text-sm text-muted-foreground">Expiry</div>
-                    <div className="font-bold text-xl">
+                    <div className="font-bold text-2xl">
                       {new Date(product.expiryDate).toLocaleDateString()}
                     </div>
                   </div>
