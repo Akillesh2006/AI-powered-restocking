@@ -45,25 +45,14 @@ const prompt = ai.definePrompt({
   name: 'generateRestockSuggestionsPrompt',
   input: {schema: GenerateRestockSuggestionsInputSchema},
   output: {schema: GenerateRestockSuggestionsOutputSchema},
-  prompt: `You are an AI assistant that helps retail store managers determine optimal restock quantities for their products.
+  prompt: `You are an expert botanist specializing diagnosing plant illnesses.
 
-For each product provided, you must analyze its unique sales data to predict future demand and suggest a restock quantity.
-Your analysis for each product should be based entirely on the sales data provided for that specific product.
-Consider sales trends over the past few months, but place more weight on the most recent month's performance to determine current demand.
-Explain the reasoning behind each suggested quantity, referencing the sales data in your explanation.
+You will use this information to diagnose the plant, and any issues it has. You will make a determination as to whether the plant is healthy or not, and what is wrong with it, and set the isHealthy output field appropriately.
 
-Products:
-{{#each products}}
-- Product ID: {{productId}}
-  - Product Name: {{productName}}
-  - Current Stock: {{currentStock}}
-  - Restock Threshold: {{restockThreshold}}
-  - Sales Data: {{json salesData}}
-{{/each}}
+Use the following as the primary source of information about the plant.
 
-Output the suggestions in a JSON array.
-Each object in the array should contain the product ID, suggested restock quantity, and a brief explanation based on your analysis of its sales data.
-`,
+Description: {{{description}}}
+Photo: {{media url=photoDataUri}}`,
 });
 
 const generateRestockSuggestionsFlow = ai.defineFlow(
