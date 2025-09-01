@@ -40,13 +40,9 @@ export function RestockSuggestions() {
     useState<SuggestionWithStatus[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const lowStockProducts = products.filter(
-    (p) => p.stock <= p.threshold && p.stock > 0
-  );
-
   useEffect(() => {
     const handleAutomaticRestock = async () => {
-      if (lowStockProducts.length === 0) {
+      if (products.length === 0) {
         setIsLoading(false);
         return;
       }
@@ -55,15 +51,12 @@ export function RestockSuggestions() {
       setSuggestions([]);
       try {
         const result = await generateRestockSuggestions({
-          products: lowStockProducts.map((p) => ({
+          products: products.map((p) => ({
             productId: p.id,
+            productName: p.name,
             currentStock: p.stock,
             restockThreshold: p.threshold,
-            predictedDemand: Math.floor(
-              (p.salesData?.reduce((acc, s) => acc + s.sales, 0) || 0) /
-                (p.salesData?.length || 1)
-            ),
-            expiryDate: p.expiryDate,
+            salesData: p.salesData?.map(d => ({ month: d.month, sales: d.sales })) || [],
           })),
         });
 

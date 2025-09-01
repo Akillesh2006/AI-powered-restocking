@@ -25,6 +25,7 @@ import {
   } from "@/components/ui/tabs"
 import { useProductStore } from "@/lib/store";
 import type { ChartConfig } from "@/components/ui/chart";
+import { StockLevelsChart } from "./stock-levels-chart";
 
 const chartConfig = {
   stock: {
@@ -43,6 +44,7 @@ export function ProductCharts() {
   const categories = Array.from(new Set(products.map(p => p.category)));
 
   return (
+    <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
     <Card>
       <CardHeader>
         <CardTitle>Product Performance</CardTitle>
@@ -100,5 +102,7 @@ export function ProductCharts() {
         </Tabs>
       </CardContent>
     </Card>
+    <StockLevelsChart />
+    </div>
   );
 }
