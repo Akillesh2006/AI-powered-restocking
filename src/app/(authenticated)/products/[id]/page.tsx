@@ -17,22 +17,43 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { StockLevelsChart } from "@/components/dashboard/stock-levels-chart";
 import { PageHeader } from "@/components/common/page-header";
-import { ArrowLeft, Edit, Trash2 } from "lucide-react";
+import { ArrowLeft, Edit, Trash2, Bot } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Product } from "@/lib/types";
+import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
+import { demandForecast, type DemandForecastOutput } from "@/ai/flows/demand-forecast-flow";
+
 
 export default function ProductDetailPage() {
   const params = useParams();
   const id = params.id as string;
   const { getProductById } = useProductStore();
   const [product, setProduct] = useState<Product | undefined>(undefined);
+  const [suggestion, setSuggestion] = useState<DemandForecastOutput | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const { toast } = useToast();
 
   useEffect(() => {
     if (id) {
       const currentProduct = getProductById(id);
       setProduct(currentProduct);
+      if (currentProduct) {
+        setIsLoading(true);
+        demandForecast(currentProduct)
+          .then(setSuggestion)
+          .catch(err => {
+            console.error("Error getting suggestion:", err);
+            toast({
+                variant: 'destructive',
+                title: "AI Forecast Failed",
+                description: "Could not generate a demand forecast for this product."
+            })
+          })
+          .finally(() => setIsLoading(false));
+      }
     }
-  }, [id, getProductById]);
+  }, [id, getProductById, toast]);
 
   if (!product) {
     return (
@@ -168,10 +189,42 @@ export default function ProductDetailPage() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>AI Features</CardTitle>
+                <CardTitle className="flex items-center gap-2">
+                    <Bot size={20} />
+                    AI Restock Suggestion
+                </CardTitle>
+                <CardDescription>
+                    AI-powered suggestions to optimize your inventory.
+                </CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground">AI features are currently being updated and will be available soon.</p>
+                {isLoading ? (
+                    <div className="space-y-4">
+                        <Skeleton className="h-8 w-3/4" />
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-full" />
+                    </div>
+                ) : suggestion ? (
+                    <div className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                                <p className="text-sm text-muted-foreground">Predicted Demand</p>
+                                <p className="text-2xl font-bold">{suggestion.demand} units</p>
+                            </div>
+                            <div>
+                                <p className="text-sm text-muted-foreground">Suggested Quantity</p>
+                                <p className="text-2xl font-bold">{suggestion.quantity} units</p>
+                            </div>
+                        </div>
+                        <Separator />
+                        <div>
+                            <p className="text-sm font-semibold">Reasoning</p>
+                            <p className="text-sm text-muted-foreground">{suggestion.reasoning}</p>
+                        </div>
+                    </div>
+                ) : (
+                    <p className="text-sm text-muted-foreground">AI suggestions are currently unavailable.</p>
+                )}
             </CardContent>
           </Card>
         </div>
