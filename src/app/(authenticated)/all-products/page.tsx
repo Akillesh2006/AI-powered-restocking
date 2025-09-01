@@ -17,6 +17,7 @@ import { useProductStore } from "@/lib/store";
 
 export default function AllProductsPage() {
   const products = useProductStore((state) => state.products);
+  const inStockProducts = products.filter((product) => product.stock > 0);
 
   const getStockStatus = (stock: number, threshold: number): "ok" | "low" | "out" => {
     if (stock === 0) return "out";
@@ -63,7 +64,7 @@ export default function AllProductsPage() {
         </Button>
       </PageHeader>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {products.map((product) => {
+        {inStockProducts.map((product) => {
           const discountedPrice = getDiscountedPrice(product.expiryDate, product.unitPrice);
           return (
             <Card key={product.id}>
