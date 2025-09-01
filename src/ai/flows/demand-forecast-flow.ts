@@ -9,6 +9,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
+import { gemini15Flash } from '@genkit-ai/googleai';
 
 // We can just use the existing Product type for input, but let's define a Zod schema for validation.
 const DemandForecastInputSchema = z.object({
@@ -48,6 +49,7 @@ const demandForecastFlow = ai.defineFlow(
     async (input) => {
         const prompt = ai.definePrompt({
             name: 'demandForecastPrompt',
+            model: gemini15Flash,
             input: { schema: DemandForecastInputSchema },
             output: { schema: DemandForecastOutputSchema },
             prompt: `You are an expert inventory management analyst for a retail store.
