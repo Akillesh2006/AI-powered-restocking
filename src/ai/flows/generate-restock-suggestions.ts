@@ -47,9 +47,10 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateRestockSuggestionsOutputSchema},
   prompt: `You are an AI assistant that helps retail store managers determine optimal restock quantities for their products.
 
-Given the following products, analyze their sales data to predict future demand and suggest a restock quantity for each.
-Focus on the most recent month's sales as the primary indicator of current demand, but also consider trends over the past few months.
-Explain the reasoning behind each suggested quantity.
+For each product provided, you must analyze its unique sales data to predict future demand and suggest a restock quantity.
+Your analysis for each product should be based entirely on the sales data provided for that specific product.
+Consider sales trends over the past few months, but place more weight on the most recent month's performance to determine current demand.
+Explain the reasoning behind each suggested quantity, referencing the sales data in your explanation.
 
 Products:
 {{#each products}}
@@ -61,7 +62,7 @@ Products:
 {{/each}}
 
 Output the suggestions in a JSON array.
-Each object in the array should contain the product ID, suggested restock quantity, and a brief explanation based on your analysis.
+Each object in the array should contain the product ID, suggested restock quantity, and a brief explanation based on your analysis of its sales data.
 `,
 });
 
