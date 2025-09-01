@@ -1,12 +1,11 @@
-/**
- * @fileoverview This file contains the Genkit AI configuration.
- */
-import { genkit } from 'genkit';
-import { googleAI } from '@genkit-ai/googleai';
-import { nextPlugin } from '@genkit-ai/next';
+'use server';
+
+import {genkit} from 'genkit';
+import {googleAI} from '@genkit-ai/googleai';
+import {next} from '@genkit-ai/next';
 
 export const ai = genkit({
-  plugins: [nextPlugin(), googleAI()],
+  plugins: [next(), googleAI()],
   logLevel: 'debug',
   enableTracingAndMetrics: true,
 });

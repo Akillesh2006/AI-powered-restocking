@@ -21,7 +21,8 @@ import { ArrowLeft, Edit, Trash2, Truck, Bot, Package, TrendingUp, Lightbulb } f
 import { useEffect, useState } from "react";
 import type { Product } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
-import { demandForecast, DemandForecastOutput } from "@/ai/flows/demand-forecast-flow";
+import { Skeleton } from "@/components/ui/skeleton";
+// import { demandForecast, DemandForecastOutput } from "@/ai/flows/demand-forecast-flow";
 
 
 export default function ProductDetailPage() {
@@ -29,29 +30,30 @@ export default function ProductDetailPage() {
   const id = params.id as string;
   const { getProductById } = useProductStore();
   const [product, setProduct] = useState<Product | undefined>(undefined);
-  const [suggestion, setSuggestion] = useState<DemandForecastOutput | null>(null);
-  const [loadingSuggestion, setLoadingSuggestion] = useState(true);
   const { toast } = useToast();
+
+  // const [suggestion, setSuggestion] = useState<DemandForecastOutput | null>(null);
+  const [loadingSuggestion, setLoadingSuggestion] = useState(false);
 
   useEffect(() => {
     if (id) {
       const currentProduct = getProductById(id);
       setProduct(currentProduct);
-
-      if (currentProduct) {
-        setLoadingSuggestion(true);
-        demandForecast(currentProduct)
-          .then(setSuggestion)
-          .catch((error) => {
-            console.error("Failed to get AI suggestion:", error);
-            toast({
-              variant: "destructive",
-              title: "Error",
-              description: "Could not load AI restock suggestion.",
-            });
-          })
-          .finally(() => setLoadingSuggestion(false));
-      }
+      
+      // if (currentProduct) {
+      //   setLoadingSuggestion(true);
+      //   demandForecast(currentProduct)
+      //     .then(setSuggestion)
+      //     .catch(err => {
+      //       console.error(err);
+      //       toast({
+      //         variant: 'destructive',
+      //         title: 'Error generating suggestion',
+      //         description: 'Could not generate AI restock suggestion.'
+      //       });
+      //     })
+      //     .finally(() => setLoadingSuggestion(false));
+      // }
     }
   }, [id, getProductById, toast]);
 
@@ -189,42 +191,46 @@ export default function ProductDetailPage() {
         </div>
         <div className="space-y-6">
            <Card>
-            <CardHeader className="flex flex-row items-center gap-2">
-              <Bot className="h-6 w-6 text-primary" />
-              <div className="space-y-1">
-                <CardTitle>AI Restock Suggestion</CardTitle>
-                <CardDescription>AI-powered demand forecast.</CardDescription>
-              </div>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Bot className="h-5 w-5" />
+                AI Restock Suggestion
+              </CardTitle>
+              <CardDescription>
+                AI-powered suggestions to optimize your inventory.
+              </CardDescription>
             </CardHeader>
             <CardContent>
               {loadingSuggestion ? (
-                <div className="flex items-center justify-center h-24">
-                  <Bot className="h-8 w-8 animate-spin text-muted-foreground" />
-                   <p className="ml-2 text-muted-foreground">Analyzing data...</p>
-                </div>
-              ) : suggestion ? (
                 <div className="space-y-4">
-                    <div className="flex items-center gap-4 p-4 bg-secondary/50 rounded-lg">
-                        <TrendingUp className="h-8 w-8 text-primary" />
-                        <div>
-                            <div className="text-sm text-muted-foreground">Predicted Demand (30 days)</div>
-                            <div className="text-2xl font-bold">{suggestion.predictedDemand} units</div>
-                        </div>
-                    </div>
-                     <div className="flex items-center gap-4 p-4 bg-secondary/50 rounded-lg">
-                        <Package className="h-8 w-8 text-primary" />
-                        <div>
-                            <div className="text-sm text-muted-foreground">Suggested Quantity</div>
-                            <div className="text-2xl font-bold">{suggestion.suggestedRestockQuantity} units</div>
-                        </div>
-                    </div>
-                    <div className="flex items-start gap-3 text-sm text-muted-foreground p-2">
-                        <Lightbulb className="h-4 w-4 mt-1 shrink-0" />
-                        <p><span className="font-semibold">Reasoning:</span> {suggestion.reasoning}</p>
-                    </div>
+                  <Skeleton className="h-8 w-3/4" />
+                  <Skeleton className="h-4 w-1/2" />
+                  <Skeleton className="h-10 w-full" />
                 </div>
               ) : (
-                <p>Could not load suggestion.</p>
+                // suggestion ? (
+                //   <div className="space-y-4">
+                //     <div>
+                //       <p className="text-sm text-muted-foreground">
+                //         Based on the predicted demand of <span className="font-bold text-foreground">{suggestion.demand} units</span> for the next 30 days, we suggest restocking this item.
+                //       </p>
+                //     </div>
+                //     <div className="p-4 bg-secondary/50 rounded-lg text-center">
+                //       <p className="text-sm text-muted-foreground">Suggested Quantity</p>
+                //       <p className="text-4xl font-bold text-primary">{suggestion.quantity}</p>
+                //       <p className="text-xs text-muted-foreground">to reach optimal stock level of {suggestion.optimalStock} units.</p>
+                //     </div>
+                //     <div className="text-xs text-muted-foreground flex items-start gap-2 pt-2">
+                //       <Lightbulb className="h-4 w-4 shrink-0 mt-0.5" />
+                //       <span><span className="font-semibold">Reasoning:</span> {suggestion.reasoning}</span>
+                //     </div>
+                //   </div>
+                // ) : 
+                (
+                  <p className="text-sm text-muted-foreground text-center py-8">
+                    AI suggestions are currently unavailable.
+                  </p>
+                )
               )}
             </CardContent>
           </Card>
