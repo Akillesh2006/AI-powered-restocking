@@ -8,7 +8,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -20,10 +19,6 @@ import { PageHeader } from "@/components/common/page-header";
 import { ArrowLeft, Edit, Trash2, Truck, Bot } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Product } from "@/lib/types";
-import {
-  generateRestockSuggestions,
-  type GenerateRestockSuggestionsOutput,
-} from "@/ai/flows/generate-restock-suggestions";
 import { useToast } from "@/hooks/use-toast";
 
 export default function ProductDetailPage() {
@@ -31,50 +26,12 @@ export default function ProductDetailPage() {
   const id = params.id as string;
   const { getProductById } = useProductStore();
   const [product, setProduct] = useState<Product | undefined>(undefined);
-  const [suggestion, setSuggestion] = useState<GenerateRestockSuggestionsOutput[0] | null>(null);
-  const [isLoadingSuggestion, setIsLoadingSuggestion] = useState(true);
   const { toast } = useToast();
 
   useEffect(() => {
     if (id) {
       const currentProduct = getProductById(id);
       setProduct(currentProduct);
-
-      if (currentProduct) {
-        const fetchSuggestion = async () => {
-          setIsLoadingSuggestion(true);
-          try {
-            const result = await generateRestockSuggestions({
-              products: [
-                {
-                  productId: currentProduct.id,
-                  productName: currentProduct.name,
-                  currentStock: currentProduct.stock,
-                  restockThreshold: currentProduct.threshold,
-                  salesData:
-                    currentProduct.salesData?.map((d) => ({
-                      month: d.month,
-                      sales: d.sales,
-                    })) || [],
-                },
-              ],
-            });
-            if (result && result.length > 0) {
-              setSuggestion(result[0]);
-            }
-          } catch (error) {
-            console.error("Failed to fetch suggestion:", error);
-            toast({
-              variant: "destructive",
-              title: "Error",
-              description: "Could not fetch AI suggestion.",
-            });
-          } finally {
-            setIsLoadingSuggestion(false);
-          }
-        };
-        fetchSuggestion();
-      }
     }
   }, [id, getProductById, toast]);
 
@@ -211,54 +168,6 @@ export default function ProductDetailPage() {
           <StockLevelsChart />
         </div>
         <div className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>AI Restock Suggestion</CardTitle>
-              <CardDescription>
-                AI-powered suggestions to optimize your inventory.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {isLoadingSuggestion ? (
-                <div className="flex flex-col items-center justify-center text-center py-8 text-muted-foreground">
-                  <Bot className="h-10 w-10 animate-spin text-primary" />
-                  <p className="mt-4 text-sm">
-                    Generating AI suggestion...
-                  </p>
-                </div>
-              ) : suggestion ? (
-                <>
-                  <p className="text-sm text-muted-foreground">
-                    {suggestion.reason}
-                  </p>
-                  {suggestion.suggestedRestockQuantity > 0 ? (
-                    <div className="p-4 bg-muted rounded-lg text-center">
-                      <div className="text-sm text-muted-foreground">
-                        Suggested Quantity
-                      </div>
-                      <div className="text-4xl font-bold text-primary">
-                        {suggestion.suggestedRestockQuantity}
-                      </div>
-                    </div>
-                  ) : (
-                     <div className="p-4 bg-muted rounded-lg text-center">
-                        <p className="text-sm font-medium">No restock needed at this time.</p>
-                     </div>
-                  )}
-                </>
-              ) : (
-                <p className="text-sm text-center text-muted-foreground py-8">
-                  Could not generate a suggestion.
-                </p>
-              )}
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full" disabled={isLoadingSuggestion || !suggestion || suggestion.suggestedRestockQuantity === 0}>
-                <Truck className="mr-2 h-4 w-4" />
-                Create Reorder
-              </Button>
-            </CardFooter>
-          </Card>
         </div>
       </div>
     </>
