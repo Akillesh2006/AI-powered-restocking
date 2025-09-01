@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { PlusCircle, Upload } from "lucide-react";
+import { Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/common/page-header";
 import { ProductTable } from "@/components/products/product-table";
@@ -10,6 +9,14 @@ import { useProductStore } from "@/lib/store";
 
 export default function ProductsPage() {
   const products = useProductStore((state) => state.products);
+
+  const nonExpiredProducts = products.filter(product => {
+    const now = new Date();
+    const expiry = new Date(product.expiryDate);
+    const daysUntilExpiry = (expiry.getTime() - now.getTime()) / (1000 * 3600 * 24);
+    return daysUntilExpiry >= 0;
+  });
+
   return (
     <>
       <PageHeader
@@ -21,7 +28,7 @@ export default function ProductsPage() {
           Export CSV
         </Button>
       </PageHeader>
-      <ProductTable columns={columns} data={products} />
+      <ProductTable columns={columns} data={nonExpiredProducts} />
     </>
   );
 }
