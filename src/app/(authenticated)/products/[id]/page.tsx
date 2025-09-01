@@ -17,22 +17,41 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { StockLevelsChart } from "@/components/dashboard/stock-levels-chart";
 import { PageHeader } from "@/components/common/page-header";
-import { ArrowLeft, Edit, Trash2, Truck, Bot } from "lucide-react";
+import { ArrowLeft, Edit, Trash2, Truck, Bot, Package, TrendingUp, Lightbulb } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Product } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
+import { demandForecast, DemandForecastOutput } from "@/ai/flows/demand-forecast-flow";
+
 
 export default function ProductDetailPage() {
   const params = useParams();
   const id = params.id as string;
   const { getProductById } = useProductStore();
   const [product, setProduct] = useState<Product | undefined>(undefined);
+  const [suggestion, setSuggestion] = useState<DemandForecastOutput | null>(null);
+  const [loadingSuggestion, setLoadingSuggestion] = useState(true);
   const { toast } = useToast();
 
   useEffect(() => {
     if (id) {
       const currentProduct = getProductById(id);
       setProduct(currentProduct);
+
+      if (currentProduct) {
+        setLoadingSuggestion(true);
+        demandForecast(currentProduct)
+          .then(setSuggestion)
+          .catch((error) => {
+            console.error("Failed to get AI suggestion:", error);
+            toast({
+              variant: "destructive",
+              title: "Error",
+              description: "Could not load AI restock suggestion.",
+            });
+          })
+          .finally(() => setLoadingSuggestion(false));
+      }
     }
   }, [id, getProductById, toast]);
 
@@ -169,6 +188,46 @@ export default function ProductDetailPage() {
           <StockLevelsChart />
         </div>
         <div className="space-y-6">
+           <Card>
+            <CardHeader className="flex flex-row items-center gap-2">
+              <Bot className="h-6 w-6 text-primary" />
+              <div className="space-y-1">
+                <CardTitle>AI Restock Suggestion</CardTitle>
+                <CardDescription>AI-powered demand forecast.</CardDescription>
+              </div>
+            </CardHeader>
+            <CardContent>
+              {loadingSuggestion ? (
+                <div className="flex items-center justify-center h-24">
+                  <Bot className="h-8 w-8 animate-spin text-muted-foreground" />
+                   <p className="ml-2 text-muted-foreground">Analyzing data...</p>
+                </div>
+              ) : suggestion ? (
+                <div className="space-y-4">
+                    <div className="flex items-center gap-4 p-4 bg-secondary/50 rounded-lg">
+                        <TrendingUp className="h-8 w-8 text-primary" />
+                        <div>
+                            <div className="text-sm text-muted-foreground">Predicted Demand (30 days)</div>
+                            <div className="text-2xl font-bold">{suggestion.predictedDemand} units</div>
+                        </div>
+                    </div>
+                     <div className="flex items-center gap-4 p-4 bg-secondary/50 rounded-lg">
+                        <Package className="h-8 w-8 text-primary" />
+                        <div>
+                            <div className="text-sm text-muted-foreground">Suggested Quantity</div>
+                            <div className="text-2xl font-bold">{suggestion.suggestedRestockQuantity} units</div>
+                        </div>
+                    </div>
+                    <div className="flex items-start gap-3 text-sm text-muted-foreground p-2">
+                        <Lightbulb className="h-4 w-4 mt-1 shrink-0" />
+                        <p><span className="font-semibold">Reasoning:</span> {suggestion.reasoning}</p>
+                    </div>
+                </div>
+              ) : (
+                <p>Could not load suggestion.</p>
+              )}
+            </CardContent>
+          </Card>
         </div>
       </div>
     </>
