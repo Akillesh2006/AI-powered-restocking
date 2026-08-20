@@ -4,7 +4,7 @@ An intelligent, AI-driven inventory management and restocking system built with 
 
 ## Contributor
 
-- **[Akillesh2006](https://github.com/Akillesh2006)**
+- **[Akillesh](https://github.com/Akillesh2006)**
 
 ## Features
 
